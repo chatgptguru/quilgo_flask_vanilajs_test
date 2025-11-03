@@ -52,5 +52,3 @@ docker-compose.override.yml
 docker-compose.yml
 Dockerfile
 
-# Static files (if using a separate directory for deployment)
-static/
