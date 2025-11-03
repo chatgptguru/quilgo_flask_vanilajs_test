@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Property Market Dashboard - Belmont North</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-home"></i> Property Market Dashboard</h1>
+                <p class="subtitle">Real Estate Insights for Belmont North, NSW</p>
+            </div>
+            <div class="search-section">
+                <div class="search-container">
+                    <input type="text" id="suburbSearch" placeholder="Enter suburb name..." value="Belmont North">
+                    <button id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Loading Spinner -->
+        <div id="loadingSpinner" class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Loading property data...</p>
+        </div>
+
+        <!-- Market Insights Dashboard -->
+        <section id="insightsSection" class="insights-section">
+            <h2><i class="fas fa-chart-line"></i> Market Insights</h2>
+            <div class="insights-grid">
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-building"></i></div>
+                    <div class="insight-content">
+                        <h3 id="totalProperties">0</h3>
+                        <p>Total Properties</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div class="insight-content">
+                        <h3 id="avgPrice">$0</h3>
+                        <p>Average Price</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-bed"></i></div>
+                    <div class="insight-content">
+                        <h3 id="avgBedrooms">0</h3>
+                        <p>Average Bedrooms</p>
+                    </div>
+                </div>
+                <div class="insight-card">
+                    <div class="insight-icon"><i class="fas fa-ruler-combined"></i></div>
+                    <div class="insight-content">
+                        <h3 id="avgLandSize">0 m²</h3>
+                        <p>Average Land Size</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Price Range Chart -->
+            <div class="price-range-section">
+                <h3><i class="fas fa-chart-bar"></i> Price Distribution</h3>
+                <div id="priceChart" class="price-chart"></div>
+            </div>
+        </section>
+
+        <!-- Filters and Controls -->
+        <section class="controls-section">
+            <div class="controls-container">
+                <div class="filter-group">
+                    <label for="propertyTypeFilter">Property Type:</label>
+                    <select id="propertyTypeFilter">
+                        <option value="">All Types</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="priceRangeFilter">Price Range:</label>
+                    <select id="priceRangeFilter">
+                        <option value="">All Prices</option>
+                        <option value="0-800000">Under $800k</option>
+                        <option value="800000-1200000">$800k - $1.2M</option>
+                        <option value="1200000-1600000">$1.2M - $1.6M</option>
+                        <option value="1600000-999999999">Above $1.6M</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="bedroomFilter">Bedrooms:</label>
+                    <select id="bedroomFilter">
+                        <option value="">Any</option>
+                        <option value="1">1+</option>
+                        <option value="2">2+</option>
+                        <option value="3">3+</option>
+                        <option value="4">4+</option>
+                        <option value="5">5+</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="sortBy">Sort By:</label>
+                    <select id="sortBy">
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="bedrooms-desc">Bedrooms: Most to Least</option>
+                        <option value="land_size-desc">Land Size: Largest First</option>
+                        <option value="listing_date-desc">Newest Listings</option>
+                    </select>
+                </div>
+            </div>
+        </section>
+
+        <!-- Property Grid -->
+        <section class="properties-section">
+            <div class="section-header">
+                <h2><i class="fas fa-list"></i> Property Listings</h2>
+                <div class="view-toggle">
+                    <button id="gridViewBtn" class="view-btn active"><i class="fas fa-th-large"></i></button>
+                    <button id="listViewBtn" class="view-btn"><i class="fas fa-list"></i></button>
+                </div>
+            </div>
+            <div id="propertiesGrid" class="properties-grid"></div>
+        </section>
+
+        <!-- Property Detail Modal -->
+        <div id="propertyModal" class="modal">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

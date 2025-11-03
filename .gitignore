@@ -1,0 +1,56 @@
+# Python bytecode files
+*.py[cod]
+__pycache__/
+
+# Virtual environment directories
+env/
+venv/
+*.env
+*.venv
+
+# Flask specific files
+instance/
+.webassets-cache/
+
+# IDE or editor settings
+.vscode/
+.idea/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Python packaging
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Log files
+*.log
+
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# dotenv environment variable file
+.env
+
+# Test or coverage reports
+coverage/
+*.cover
+*.hypothesis/
+.noseid
+
+# Pytest cache
+.pytest_cache/
+
+# Flask secret key
+secret_key.txt
+
+# Docker related
+docker-compose.override.yml
+docker-compose.yml
+Dockerfile
+
+# Static files (if using a separate directory for deployment)
+static/
